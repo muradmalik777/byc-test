@@ -4,50 +4,75 @@ A full-stack web application that calculates bond yields, total interest earned,
 
 ## Tech Stack
 
-| Layer    | Technology          |
-| -------- | ------------------- |
-| Frontend | React + TypeScript  |
-| Backend  | NestJS + TypeScript |
-| Runner   | concurrently        |
+| Layer    | Technology               |
+| -------- | ------------------------ |
+| Frontend | React + Vite + TypeScript |
+| Backend  | NestJS + Fastify + TypeScript |
+| Runner   | concurrently             |
 
-## Quick Start
+## Prerequisites
+
+- Node.js v18+
+- npm v9+
+
+## Getting Started
 
 ```bash
-# From the project root
-npm install                       # root devDependencies (concurrently)
-cd backend  && npm install && cd ..
-cd frontend && npm install && cd ..
+# Install all dependencies (npm workspaces hoists to root node_modules)
+npm install
 
-# Run both backend (port 3001) and frontend (port 3000)
+# Start both backend (port 3001) and frontend (port 3000)
 npm start
 ```
 
-| URL                            | Description      |
-| ------------------------------ | ---------------- |
-| http://localhost:3000          | React UI         |
+That's it. A single `npm install` at the root handles both projects, and `npm start` runs them concurrently.
+
+## Available Scripts
+
+| Command              | Description                                 |
+| -------------------- | ------------------------------------------- |
+| `npm start`          | Run backend + frontend together             |
+| `npm run start:backend`  | Run only the backend (NestJS, port 3001)   |
+| `npm run start:frontend` | Run only the frontend (React, port 3000)   |
+| `npm run build`      | Build both projects                         |
+| `npm test`           | Run all tests (backend + frontend)          |
+| `npm run test:backend`   | Run backend tests only                     |
+
+## URLs
+
+| URL                           | Description      |
+| ----------------------------- | ---------------- |
+| http://localhost:3000         | React UI         |
 | http://localhost:3001/api/docs | Swagger API docs |
 
 ## Project Structure
 
 ```
 byc-test/
-├── package.json              # root scripts (concurrently)
+├── package.json              # root workspace config + scripts
 ├── backend/                  # NestJS API
 │   └── src/
-│       ├── bond/
-│       │   ├── dto/                  # request validation
-│       │   ├── interfaces/           # shared types
-│       │   ├── bond.controller.ts    # REST endpoint
-│       │   ├── bond.service.ts       # calculation engine
-│       │   └── bond.service.spec.ts  # unit tests
-│       ├── app.module.ts
-│       └── main.ts
-├── frontend/                 # React SPA
+│       ├── main.ts                   # bootstrap (Fastify, CORS, Swagger)
+│       ├── app.module.ts             # root module
+│       └── bond/
+│           ├── bond.module.ts        # feature module
+│           ├── bond.controller.ts    # POST /api/bond/calculate
+│           ├── bond.service.ts       # yield math + cash-flow builder
+│           ├── bond.service.spec.ts  # unit tests
+│           ├── index.ts              # barrel exports
+│           ├── dto/
+│           │   └── calculate-bond.dto.ts   # request validation
+│           └── interfaces/
+│               └── bond.interfaces.ts      # shared types
+├── frontend/                 # React SPA (Vite)
+│   ├── index.html            # entry HTML
+│   ├── vite.config.ts        # Vite config (dev server, proxy)
 │   └── src/
+│       ├── main.tsx          # entry point
+│       ├── App.tsx           # main app component
 │       ├── api/              # axios client
 │       ├── components/       # BondForm, ResultsSummary, CashFlowTable
-│       ├── types/            # shared TS types
-│       └── App.tsx
+│       └── types/            # shared TS types
 └── CALCULATIONS.md           # ← you are here
 ```
 
