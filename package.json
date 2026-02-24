@@ -1,0 +1,24 @@
+{
+  "name": "bond-yield-calculator",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Bond Yield Calculator",
+  "workspaces": [
+    "backend",
+    "frontend"
+  ],
+  "scripts": {
+    "start": "concurrently -n backend,frontend -c blue,green \"npm run start:backend\" \"npm run start:frontend\"",
+    "start:backend": "npm run start:dev -w backend",
+    "start:frontend": "npm start -w frontend",
+    "build": "concurrently \"npm run build -w backend\" \"npm run build -w frontend\"",
+    "test": "concurrently \"npm test -w backend\" \"npm test -w frontend -- --watchAll=false\"",
+    "test:backend": "npm test -w backend"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "concurrently": "^9.2.1"
+  }
+}
