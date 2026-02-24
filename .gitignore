@@ -15,8 +15,6 @@ yarn-error.log*
 .pnp.js
 /backend/node_modules
 /backend/dist
-/backend/coverage
-/backend/build
 /backend/.DS_Store
 /backend/.env
 /backend/.env.local
@@ -25,9 +23,6 @@ yarn-error.log*
 
 /frontend/node_modules
 /frontend/dist
-/frontend/coverage
-/frontend/build
-/frontend/.DS_Store
 /frontend/.env
 /frontend/.env.local
 /frontend/.env.*.local
